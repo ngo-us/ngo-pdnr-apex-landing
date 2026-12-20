@@ -18,7 +18,7 @@ A static notice page for the `ngo.us` apex. Keep it minimal: no JavaScript, no b
 ## Verify a change
 
 ```bash
-docker compose up -d --build
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
 curl -sI http://localhost:8080/any/path | grep -i x-robots-tag      # noindex header
 curl -s  http://localhost:8080/.well-known/security.txt              # RFC 9116 file
 curl -s  -H 'Accept: text/markdown' http://localhost:8080/           # Markdown version

@@ -2,10 +2,9 @@ services:
   landing:
     build: .
     image: ngo-pdnr-apex-landing:latest
-    container_name: ngo-pdnr-apex-landing
     restart: unless-stopped
-    ports:
-      - "${PORT:-8080}:8080"
+    expose:
+      - "8080"
     read_only: true
     tmpfs:
       - /tmp

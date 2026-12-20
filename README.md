@@ -28,10 +28,18 @@ Every response carries `X-Robots-Tag: noindex, nofollow, noarchive`, and the HTM
 
 ## Run
 
+The base `docker-compose.yml` publishes no host port; a reverse proxy (Easypanel/Traefik, Caddy, …) should route to service `landing`, port `8080`, over HTTP.
+
+Locally, add the override that publishes a host port:
+
 ```bash
-docker compose up -d --build          # serves on http://localhost:8080
-PORT=9000 docker compose up -d        # choose another host port
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build   # http://localhost:8080
+PORT=9000 docker compose -f docker-compose.yml -f docker-compose.local.yml up -d # another host port
 ```
+
+### Easypanel
+
+Create a **Compose** service from this repo, then add a domain for `ngo.us` (and `www.ngo.us`) with service `landing`, port `8080`, protocol **HTTP**.
 
 The container runs unprivileged NGINX (uid 101) with:
 - a read-only root filesystem (only `/tmp` is writable)
