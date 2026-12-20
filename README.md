@@ -49,6 +49,10 @@ The container runs unprivileged NGINX (uid 101) with:
 
 Put it behind your TLS-terminating proxy or CDN for `ngo.us` (and `www.ngo.us` if desired).
 
+### Apache / LiteSpeed (DirectAdmin, cPanel)
+
+Upload the whole repo into `public_html`. The root `.htaccess` gives the same behavior as the nginx config: every path is rewritten into `site/`, and the repo files themselves are not exposed. It needs `mod_rewrite` and `mod_headers`.
+
 ## Layout
 
 ```

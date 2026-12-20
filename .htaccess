@@ -1,0 +1,44 @@
+# Apache / LiteSpeed (e.g. DirectAdmin): upload the whole repo into public_html.
+# Same behavior as nginx/default.conf: every path serves site/index.html (or site/index.md
+# for Accept: text/markdown), except the few real files below.
+
+Options -Indexes -MultiViews
+
+AddType text/markdown .md
+AddType text/plain .txt
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .md .txt
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header always set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Vary "Accept"
+    Header always set Cache-Control "public, max-age=300"
+</IfModule>
+
+RewriteEngine On
+
+# Let's Encrypt validation must keep working.
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+# Only safe, read-only methods.
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [R=405,L]
+
+# Already rewritten into site/: stop here.
+RewriteRule ^site/ - [L]
+
+RewriteRule ^security\.txt$ /.well-known/security.txt [R=301,L]
+RewriteRule ^(\.well-known/security\.txt|robots\.txt|llms\.txt|index\.md)$ site/$1 [L]
+
+# Everything else: the landing page.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^ site/index.md [L]
+RewriteRule ^ site/index.html [L]
