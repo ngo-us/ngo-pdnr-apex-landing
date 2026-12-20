@@ -1,0 +1,17 @@
+services:
+  landing:
+    build: .
+    image: ngo-pdnr-apex-landing:latest
+    container_name: ngo-pdnr-apex-landing
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 64

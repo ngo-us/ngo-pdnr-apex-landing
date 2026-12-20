@@ -1,0 +1,15 @@
+# ngo.us
+
+> ngo.us is a shared namespace (a public suffix). Names under it, such as example.ngo.us, are registered and operated independently by nonprofit organizations, not by the ngo.us registry.
+
+Report spam, phishing, malware or other abuse on any domain under ngo.us to abuse@nic.ngo.us. Include the full domain name, the URLs or messages involved, and when it was observed.
+
+## Pages
+
+- [Markdown version of this page](https://ngo.us/index.md): the shared-namespace notice and abuse contact
+- [security.txt](https://ngo.us/.well-known/security.txt): RFC 9116 security contact
+
+## Registry
+
+- [nic.ngo.us](https://nic.ngo.us/): registry information, eligibility and policies
+- [RDAP](https://nic.ngo.us/rdap/help): registration data, e.g. https://nic.ngo.us/rdap/domain/example.ngo.us

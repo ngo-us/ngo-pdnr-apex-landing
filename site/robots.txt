@@ -1,0 +1,3 @@
+# This site is a notice page for the ngo.us namespace and is not meant to be indexed.
+User-agent: *
+Disallow: /

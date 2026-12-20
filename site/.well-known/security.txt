@@ -1,0 +1,8 @@
+Contact: mailto:abuse@nic.ngo.us
+Expires: 2035-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://ngo.us/.well-known/security.txt
+Policy: https://nic.ngo.us/dispute
+
+# ngo.us is a shared namespace. Each name under ngo.us is operated by its own registrant.
+# Report spam, phishing, malware or other abuse on any domain under ngo.us to abuse@nic.ngo.us.
